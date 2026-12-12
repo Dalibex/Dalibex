@@ -430,12 +430,12 @@ def footer():
 
 
 files = {
-    "header.svg": header(),
+    "hud-header.svg": header(),
     "about.svg": about(),
     "stats.svg": stats(),
     "telemetry.svg": telemetry(),
     "contributions.svg": contributions(),
-    "footer.svg": footer(),
+    "hud-footer.svg": footer(),
     "proj-urbanpulse.svg": project("urban-incidence-manager", ["Urban incidents of Málaga, from the", "citizen's report to its resolution."], 7, "Java", "Spring · React · Expo"),
     "proj-agent-team-kit.svg": project("agent-team-kit", ["A four-agent team and a pixel-art", "side pane for Claude Code."], None, "TypeScript", "Claude Code plugin"),
     "proj-eloud-uhc.svg": project("eloud-uhc", ["Paper plugin that runs a whole", "Ultra Hardcore match, in 5 languages."], 2, "Java", "Minecraft · Paper"),

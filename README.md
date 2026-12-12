@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Operator overview: Dalibex, software engineer (backend, infra, plugins). Status online. Stack: Java, Python, TypeScript, Spring, Docker, Linux, Proxmox, Ansible." />
+  <img src="assets/hud-header.svg" width="100%" alt="Operator overview: Dalibex, software engineer (backend, infra, plugins). Status online. Stack: Java, Python, TypeScript, Spring, Docker, Linux, Proxmox, Ansible." />
 </p>
 
 ## ▍OPERATOR FILE // ABOUT ME
@@ -35,5 +35,5 @@
 </p>
 
 <p align="center">
-  <img src="assets/footer.svg" width="100%" alt="" />
+  <img src="assets/hud-footer.svg" width="100%" alt="" />
 </p>
