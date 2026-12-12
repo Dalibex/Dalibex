@@ -1,0 +1,43 @@
+name: Update README stats
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # every day at 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch profile stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql \
+            -F login="${{ github.repository_owner }}" \
+            -f query="$(cat tools/readme/stats.graphql)" \
+            > "$RUNNER_TEMP/gh.json"
+
+      - name: Regenerate SVG panels
+        run: python3 -I tools/readme/gen_assets.py "$RUNNER_TEMP/gh.json" assets
+
+      - name: Commit if something changed
+        run: |
+          git add assets
+          if git diff --cached --quiet; then
+            echo "Stats unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update README stats"
+          git push
