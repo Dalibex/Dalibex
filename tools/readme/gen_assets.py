@@ -14,7 +14,8 @@ from pathlib import Path
 
 DATA = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["data"]["user"]
 OUT = Path(sys.argv[2])
-ALL_REPOS = {r["name"]: r for r in DATA["repositories"]["nodes"]}
+# Only public repos: the workflow token cannot see private ones, and a local run must match it.
+ALL_REPOS = {r["name"]: r for r in DATA["repositories"]["nodes"] if not r.get("isPrivate")}
 # Stats and languages count only my own work, not forks.
 DATA["repositories"]["nodes"] = [r for r in ALL_REPOS.values() if not r["isFork"]]
 OUT.mkdir(parents=True, exist_ok=True)
@@ -95,6 +96,7 @@ def panel(w, h, title=None, tag=None):
 BRAND = {
     "Java": "#f89820", "Python": "#3776ab", "TypeScript": "#3178c6", "Spring": "#6db33f",
     "Docker": "#2496ed", "Linux": "#fcc624", "Proxmox": "#e57000", "Ansible": "#ee0000",
+    "JavaScript": "#f7df1e",
 }
 LANG_COLOR = BRAND
 # Simple Icons (CC0) 24x24 paths, read from ./icons/<name>.svg
@@ -270,7 +272,10 @@ def about():
 
 def project(repo, tag=None):
     """Card for one repository; name, description, language and stars come from GitHub."""
-    r = ALL_REPOS[repo]
+    r = ALL_REPOS.get(repo)
+    if r is None:
+        print(f"warning: {repo} is missing or private; keeping its previous card", file=sys.stderr)
+        return None
     lang = (r["primaryLanguage"] or {}).get("name", "")
     stars = r["stargazerCount"] or None
     w, h = 490, 186
@@ -461,7 +466,7 @@ files = {
     "hud-footer.svg": footer(),
     "card-urban-incidence-manager.svg": project("urban-incidence-manager", "Spring · React · Expo"),
     "card-eloud-uhc.svg": project("eloud-uhc", "Minecraft · Paper"),
-    "card-claude-setup.svg": project("claude-setup", "Claude Code config"),
+    "card-minecraft-mod-test.svg": project("minecraft-mod-test", "Minecraft modding"),
     "card-satellite-wildfire.svg": project("satellite-wildfire-detection-and-analysis", "Vercel"),
     "card-agent-team-kit.svg": project("agent-team-kit", "Claude Code plugin"),
     "card-discord-bot-gaia.svg": project("discord-bot-gaia"),
@@ -471,5 +476,7 @@ files = {
     "soc-email.svg": social("Email", "contact me", "mail"),
 }
 for name, content in files.items():
+    if content is None:
+        continue
     (OUT / name).write_text(content, encoding="utf-8")
     print(name, len(content), "bytes")

@@ -9,6 +9,7 @@ query ($login: String!) {
         name
         description
         isFork
+        isPrivate
         parent {
           nameWithOwner
         }

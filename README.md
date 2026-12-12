@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/Dalibex/urban-incidence-manager"><img src="assets/card-urban-incidence-manager.svg" width="49%" alt="urban-incidence-manager: cloud platform for intelligent management of urban incidents reported by citizens. Java." /></a>
   <a href="https://github.com/Dalibex/eloud-uhc"><img src="assets/card-eloud-uhc.svg" width="49%" alt="eloud-uhc: UHC plugin for Minecraft. Java." /></a>
-  <a href="https://github.com/Dalibex/claude-setup"><img src="assets/card-claude-setup.svg" width="49%" alt="claude-setup: my Claude Code setup: agent team, skills, packs and CLAUDE.md. Python." /></a>
+  <a href="https://github.com/Dalibex/minecraft-mod-test"><img src="assets/card-minecraft-mod-test.svg" width="49%" alt="minecraft-mod-test: testing Minecraft modding. Java." /></a>
   <a href="https://github.com/Dalibex/satellite-wildfire-detection-and-analysis"><img src="assets/card-satellite-wildfire.svg" width="49%" alt="satellite-wildfire-detection-and-analysis: fork made for deployment with Vercel. Python." /></a>
   <a href="https://github.com/Dalibex/agent-team-kit"><img src="assets/card-agent-team-kit.svg" width="49%" alt="agent-team-kit: a four-agent team and a pixel-art side pane for Claude Code. TypeScript." /></a>
   <a href="https://github.com/Dalibex/discord-bot-gaia"><img src="assets/card-discord-bot-gaia.svg" width="49%" alt="discord-bot-gaia: Discord bot. Python." /></a>
