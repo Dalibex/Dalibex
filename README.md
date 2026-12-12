@@ -5,16 +5,18 @@
 ## ▍OPERATOR FILE // ABOUT ME
 
 <p align="center">
-  <img src="assets/about.svg" width="100%" alt="Role: Software Engineering student. Work: IT Support &amp; SysAdmin intern. Focus: DevSecOps, Platform Engineering, Cloud. Infra: Linux, Proxmox, Docker, Ansible, VPN, monitoring. Side ops: Hytale &amp; Minecraft plugins, modding, hackathons. Languages: Spanish, English, Japanese." />
+  <img src="assets/hud-about.svg" width="100%" alt="Role: Software Engineering student. Work: IT Support &amp; SysAdmin intern. Focus: DevSecOps, Platform Engineering, Cloud. Infra: Linux, Proxmox, Docker, Ansible, VPN, monitoring. Side ops: Hytale &amp; Minecraft plugins, modding, hackathons. Languages: Spanish, English, Japanese." />
 </p>
 
 ## ▍MISSION REPORTS // PROJECTS
 
 <p align="center">
-  <a href="https://github.com/Dalibex/urban-incidence-manager"><img src="assets/proj-urbanpulse.svg" width="49%" alt="urban-incidence-manager: urban incidents of Málaga, from the citizen's report to its resolution. Java." /></a>
-  <a href="https://github.com/Dalibex/agent-team-kit"><img src="assets/proj-agent-team-kit.svg" width="49%" alt="agent-team-kit: a four-agent team and a pixel-art side pane for Claude Code. TypeScript." /></a>
-  <a href="https://github.com/Dalibex/eloud-uhc"><img src="assets/proj-eloud-uhc.svg" width="49%" alt="eloud-uhc: Paper plugin that runs a whole Ultra Hardcore match. Java." /></a>
-  <a href="https://github.com/Dalibex/altair-assistant"><img src="assets/proj-altair.svg" width="49%" alt="altair-assistant: a local AI-powered voice assistant for Windows. Python." /></a>
+  <a href="https://github.com/Dalibex/urban-incidence-manager"><img src="assets/card-urban-incidence-manager.svg" width="49%" alt="urban-incidence-manager: cloud platform for intelligent management of urban incidents reported by citizens. Java." /></a>
+  <a href="https://github.com/Dalibex/eloud-uhc"><img src="assets/card-eloud-uhc.svg" width="49%" alt="eloud-uhc: UHC plugin for Minecraft. Java." /></a>
+  <a href="https://github.com/Dalibex/claude-setup"><img src="assets/card-claude-setup.svg" width="49%" alt="claude-setup: my Claude Code setup: agent team, skills, packs and CLAUDE.md. Python." /></a>
+  <a href="https://github.com/Dalibex/satellite-wildfire-detection-and-analysis"><img src="assets/card-satellite-wildfire.svg" width="49%" alt="satellite-wildfire-detection-and-analysis: fork made for deployment with Vercel. Python." /></a>
+  <a href="https://github.com/Dalibex/agent-team-kit"><img src="assets/card-agent-team-kit.svg" width="49%" alt="agent-team-kit: a four-agent team and a pixel-art side pane for Claude Code. TypeScript." /></a>
+  <a href="https://github.com/Dalibex/discord-bot-gaia"><img src="assets/card-discord-bot-gaia.svg" width="49%" alt="discord-bot-gaia: Discord bot. Python." /></a>
 </p>
 
 ## ▍OPERATIONS LOG // GITHUB ACTIVITY

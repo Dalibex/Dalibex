@@ -1,0 +1,43 @@
+query ($login: String!) {
+  user(login: $login) {
+    createdAt
+    pullRequests {
+      totalCount
+    }
+    repositories(ownerAffiliations: OWNER, first: 100) {
+      nodes {
+        name
+        description
+        isFork
+        parent {
+          nameWithOwner
+        }
+        primaryLanguage {
+          name
+        }
+        stargazerCount
+        languages(first: 10) {
+          edges {
+            size
+            node {
+              name
+            }
+          }
+        }
+      }
+    }
+    contributionsCollection {
+      totalCommitContributions
+      totalPullRequestContributions
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            contributionCount
+            date
+          }
+        }
+      }
+    }
+  }
+}

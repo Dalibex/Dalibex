@@ -1,17 +1,22 @@
-"""Green HUD-style SVG panels for the Dalibex profile README (v2 preview).
+"""HUD-style SVG panels for the Dalibex profile README.
 
 Usage: python -I gen_assets.py <gh.json> <output_dir>
-gh.json is the GraphQL snapshot of the profile (stats, languages, contribution calendar).
+gh.json is the answer to stats.graphql (stats, languages, contribution calendar).
+The update-readme workflow runs this every day.
 """
 import base64
 import json
 import sys
+import textwrap
 from collections import Counter
 from html import escape
 from pathlib import Path
 
 DATA = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["data"]["user"]
 OUT = Path(sys.argv[2])
+ALL_REPOS = {r["name"]: r for r in DATA["repositories"]["nodes"]}
+# Stats and languages count only my own work, not forks.
+DATA["repositories"]["nodes"] = [r for r in ALL_REPOS.values() if not r["isFork"]]
 OUT.mkdir(parents=True, exist_ok=True)
 
 BG = "#08090a"
@@ -251,7 +256,7 @@ def about():
     ]
     els = [panel(w, h, tag="PERSONNEL FILE")]
     els.append(f'<rect x="28" y="30" width="3" height="30" fill="{GREEN}"/>')
-    els.append(t(46, 52, "“Crafting systems, plugins and more.”", 21, TEXT, MONO, extra='font-style="italic"'))
+    els.append(t(46, 52, "“Systems, plugins and more.”", 21, TEXT, MONO, extra='font-style="italic"'))
     for i, (k, label, val) in enumerate(rows):
         y = 98 + i * 32
         els.append(icon(k, 30, y - 14))
@@ -263,24 +268,42 @@ def about():
 # ------------------------------------------------------------------ project cards
 
 
-def project(name, desc, stars, lang, tag):
-    w, h = 490, 160
+def project(repo, tag=None):
+    """Card for one repository; name, description, language and stars come from GitHub."""
+    r = ALL_REPOS[repo]
+    lang = (r["primaryLanguage"] or {}).get("name", "")
+    stars = r["stargazerCount"] or None
+    w, h = 490, 186
     els = [panel(w, h)]
-    # repo icon
     els.append(f'<rect x="26" y="30" width="16" height="20" rx="2" fill="none" stroke="{MUTED}" stroke-width="2"/>'
                f'<rect x="30" y="44" width="8" height="2" fill="{MUTED}"/>')
-    els.append(t(52, 48, escape(name), 23, TEXT, SANS, "bold"))
+    size = 23 if len(repo) <= 26 else max(16, int(23 * 26 / len(repo)))
+    els.append(t(52, 47, escape(repo), size, TEXT, SANS, "bold"))
     if stars is not None:
         els.append(f'<path d="M{w - 74},33 l3.5,7 7.6,1.1 -5.5,5.4 1.3,7.6 -6.9,-3.6 -6.9,3.6 1.3,-7.6 -5.5,-5.4 7.6,-1.1z" fill="{STAR}"/>')
         els.append(t(w - 26, 51, str(stars), 21, TEXT, SANS, "bold", "end"))
+    y = 80
+    if r["isFork"] and r["parent"]:
+        els.append(t(26, 72, "forked from " + escape(r["parent"]["nameWithOwner"]), 12, DIM, MONO))
+        y = 98
+    desc = textwrap.wrap(r["description"] or "", 54)
+    max_lines = 3 if y == 80 else 2
+    if len(desc) > max_lines:
+        desc = desc[:max_lines]
+        desc[-1] = desc[-1].rstrip(" .,") + "…"
     for i, line in enumerate(desc):
-        els.append(t(26, 82 + i * 22, escape(line), 16, "#c9d4de"))
+        els.append(t(26, y + i * 21, escape(line), 16, "#c9d4de"))
     lc = LANG_COLOR.get(lang, GREEN)
-    els.append(f'<rect x="1" y="34" width="3" height="92" rx="1.5" fill="{lc}" opacity="0.85"/>')
-    s, lw = chip(26, 116, lang, lc, 13, filled=True)
-    s2, _ = chip(26 + lw + 8, 116, tag, DIM, 13)
-    els.append(s + s2)
-    return svg(w, h, f"{name}: {' '.join(desc)} Language: {lang}.", "".join(els))
+    els.append(f'<rect x="1" y="34" width="3" height="{h - 68}" rx="1.5" fill="{lc}" opacity="0.85"/>')
+    cx = 26
+    if lang:
+        s, lw = chip(cx, 142, lang, lc, 13, filled=True)
+        els.append(s)
+        cx += lw + 8
+    if tag:
+        s2, _ = chip(cx, 142, tag, DIM, 13)
+        els.append(s2)
+    return svg(w, h, f"{repo}: {r['description'] or ''} Language: {lang}.", "".join(els))
 
 
 # ------------------------------------------------------------------ stats + telemetry
@@ -431,15 +454,17 @@ def footer():
 
 files = {
     "hud-header.svg": header(),
-    "about.svg": about(),
+    "hud-about.svg": about(),
     "stats.svg": stats(),
     "telemetry.svg": telemetry(),
     "contributions.svg": contributions(),
     "hud-footer.svg": footer(),
-    "proj-urbanpulse.svg": project("urban-incidence-manager", ["Urban incidents of Málaga, from the", "citizen's report to its resolution."], 7, "Java", "Spring · React · Expo"),
-    "proj-agent-team-kit.svg": project("agent-team-kit", ["A four-agent team and a pixel-art", "side pane for Claude Code."], None, "TypeScript", "Claude Code plugin"),
-    "proj-eloud-uhc.svg": project("eloud-uhc", ["Paper plugin that runs a whole", "Ultra Hardcore match, in 5 languages."], 2, "Java", "Minecraft · Paper"),
-    "proj-altair.svg": project("altair-assistant", ["A local AI-powered voice assistant", "for Windows, inspired by JARVIS."], None, "Python", "Voice AI"),
+    "card-urban-incidence-manager.svg": project("urban-incidence-manager", "Spring · React · Expo"),
+    "card-eloud-uhc.svg": project("eloud-uhc", "Minecraft · Paper"),
+    "card-claude-setup.svg": project("claude-setup", "Claude Code config"),
+    "card-satellite-wildfire.svg": project("satellite-wildfire-detection-and-analysis", "Vercel"),
+    "card-agent-team-kit.svg": project("agent-team-kit", "Claude Code plugin"),
+    "card-discord-bot-gaia.svg": project("discord-bot-gaia"),
     "soc-portfolio.svg": social("Portfolio", "dalibex.dev", "web"),
     "soc-youtube.svg": social("YouTube", "@Dalibex", "yt"),
     "soc-discord.svg": social("Discord", "join the server", "dc"),
